@@ -1,0 +1,83 @@
+/* GameBoard Component Styles */
+
+.gameBoard {
+  display: inline-block;
+  border: 3px solid var(--text);
+  background-color: var(--bg);
+  margin: 20px 0;
+}
+
+.boardRow {
+  display: grid;
+  grid-template-columns: repeat(9, 40px);
+  gap: 0;
+}
+
+/* 9x9 Grid - Alternating 3x3 box colors */
+.cell {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  font-size: 16px;
+  font-weight: bold;
+  padding: 0;
+  cursor: text;
+}
+
+/* Alternating 3x3 box backgrounds using nth-child */
+.boardRow:nth-child(1) .cell:nth-child(1),
+.boardRow:nth-child(1) .cell:nth-child(2),
+.boardRow:nth-child(1) .cell:nth-child(3),
+.boardRow:nth-child(2) .cell:nth-child(1),
+.boardRow:nth-child(2) .cell:nth-child(2),
+.boardRow:nth-child(2) .cell:nth-child(3),
+.boardRow:nth-child(3) .cell:nth-child(1),
+.boardRow:nth-child(3) .cell:nth-child(2),
+.boardRow:nth-child(3) .cell:nth-child(3),
+.boardRow:nth-child(4) .cell:nth-child(4),
+.boardRow:nth-child(4) .cell:nth-child(5),
+.boardRow:nth-child(4) .cell:nth-child(6),
+.boardRow:nth-child(5) .cell:nth-child(4),
+.boardRow:nth-child(5) .cell:nth-child(5),
+.boardRow:nth-child(5) .cell:nth-child(6),
+.boardRow:nth-child(6) .cell:nth-child(4),
+.boardRow:nth-child(6) .cell:nth-child(5),
+.boardRow:nth-child(6) .cell:nth-child(6),
+.boardRow:nth-child(7) .cell:nth-child(7),
+.boardRow:nth-child(7) .cell:nth-child(8),
+.boardRow:nth-child(7) .cell:nth-child(9),
+.boardRow:nth-child(8) .cell:nth-child(7),
+.boardRow:nth-child(8) .cell:nth-child(8),
+.boardRow:nth-child(8) .cell:nth-child(9),
+.boardRow:nth-child(9) .cell:nth-child(7),
+.boardRow:nth-child(9) .cell:nth-child(8),
+.boardRow:nth-child(9) .cell:nth-child(9) {
+  background-color: #e3f2fd; /* Light blue - Box 1,5,9 */
+}
+
+.cell.prefilled {
+  font-weight: bold;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.cell.hinted {
+  background-color: #fff59d; /* Yellow */
+  color: #333;
+  font-weight: bold;
+}
+
+.cell.conflict {
+  background-color: #ffcdd2; /* Light red */
+  color: var(--text);
+}
+
+.cell.incorrect {
+  background-color: #f44336; /* Error red */
+  color: #ffffff;
+  font-weight: bold;
+}
