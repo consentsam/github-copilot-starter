@@ -56,7 +56,7 @@
 .boardRow:nth-child(9) .cell:nth-child(7),
 .boardRow:nth-child(9) .cell:nth-child(8),
 .boardRow:nth-child(9) .cell:nth-child(9) {
-  background-color: #e3f2fd; /* Light blue - Box 1,5,9 */
+  background-color: var(--box-alt); /* Theme-aware alternating box color */
 }
 
 .cell.prefilled {

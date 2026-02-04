@@ -50,7 +50,8 @@ export const useGameState = () => {
    */
   const updateCell = (row, col, value) => {
     try {
-      const num = value ? parseInt(value, 10) : 0;
+      let num = value ? parseInt(value, 10) : 0;
+      if (isNaN(num)) num = 0; // Prevent NaN from entering the board
       if (initialBoard[row]?.[col] !== 0) return; // Can't modify prefilled cells
 
       const newBoard = board.map(r => [...r]);

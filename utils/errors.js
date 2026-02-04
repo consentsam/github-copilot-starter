@@ -23,7 +23,7 @@ export const showError = (message) => {
     if (typeof window !== 'undefined') {
       // Truncate to 50 chars
       const displayMsg = message.substring(0, 50);
-      console.error('⚠️ ' + displayMsg);
+      console.warn('⚠️ ' + displayMsg);  // Use warn instead of error to prevent Next.js overlay
       
       // Dispatch custom event for toast component
       const event = new CustomEvent('showToast', {

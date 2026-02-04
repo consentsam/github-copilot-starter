@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import GameBoard from '@/components/GameBoard';
 import Top10 from '@/components/Top10';
 import { Toast } from '@/components/Toast';
@@ -8,10 +8,13 @@ import { useGameState } from '@/hooks/useGameState';
 import { useTimer } from '@/hooks/useTimer';
 import { useTheme } from '@/hooks/useTheme';
 import { showError, showSuccess, ErrorMessages } from '@/utils/errors';
+import { getTopScores, addScore } from '@/utils/scores';
 
 export default function Home() {
   const [isLoading, setIsLoading] = useState(false);
   const [selectedDifficulty, setSelectedDifficulty] = useState('medium');
+  const [scores, setScores] = useState([]);
+  const hasPromptedRef = useRef(false);
   const {
     board,
     initialBoard,
@@ -22,7 +25,8 @@ export default function Home() {
     updateCell,
     checkBoard,
     handleHint,
-    isComplete
+    isComplete,
+    hintsUsed
   } = useGameState();
   const { elapsedSeconds, start: startTimer, reset: resetTimer } = useTimer();
   const { theme, toggleTheme } = useTheme();
@@ -32,6 +36,34 @@ export default function Home() {
     startNewGame(selectedDifficulty);
     startTimer();
   }, []); // Run only once on mount
+
+  // Load scores from localStorage on mount
+  useEffect(() => {
+    setScores(getTopScores());
+  }, []);
+
+  // Handle puzzle completion - prompt for name and save score
+  useEffect(() => {
+    if (isComplete && !hasPromptedRef.current) {
+      hasPromptedRef.current = true;
+
+      // Check if time qualifies for top 10 BEFORE prompting
+      const currentScores = getTopScores();
+      const qualifiesForTop10 = currentScores.length < 10 || elapsedSeconds < currentScores[currentScores.length - 1].time;
+
+      if (qualifiesForTop10) {
+        // Prompt user for name
+        const name = window.prompt('🎉 New High Score! Enter your name for the leaderboard:') || 'Anonymous';
+
+        // Add score to leaderboard
+        const updatedScores = addScore(name, elapsedSeconds, difficulty, hintsUsed);
+        setScores(updatedScores);
+      } else {
+        // Inform user they completed but didn't make top 10
+        showSuccess('Puzzle complete! Try again to beat the high scores.');
+      }
+    }
+  }, [isComplete, elapsedSeconds, difficulty, hintsUsed]);
 
   const handleDifficultyChange = async (e) => {
     try {
@@ -77,6 +109,7 @@ export default function Home() {
     try {
       setIsLoading(true);
       resetTimer();
+      hasPromptedRef.current = false; // Reset prompt guard for new game
       startNewGame(selectedDifficulty);
       setTimeout(() => startTimer(), 100); // Start timer after game loads
       setIsLoading(false);
@@ -145,7 +178,7 @@ export default function Home() {
       </main>
 
       <aside className="leaderboard-section">
-        <Top10 />
+        <Top10 scores={scores} />
       </aside>
     </div>
   );

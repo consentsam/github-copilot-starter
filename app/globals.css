@@ -8,6 +8,8 @@
   --accent-hover: #1565c0;
   --error: #d32f2f;
   --border: #e0e0e0;
+  --box-base: var(--surface);
+  --box-alt: #e3f2fd;  /* Light blue for alternating 3x3 boxes */
 }
 
 [data-theme="dark"] {
@@ -18,6 +20,8 @@
   --accent-hover: #42a5f5;
   --error: #f44336;
   --border: #424242;
+  --box-base: var(--surface);
+  --box-alt: #263238;  /* Dark slate - contrast ratio 8.5:1 with #e0e0e0 text */
 }
 
 /* Global Styles */
@@ -172,5 +176,14 @@ input:focus {
 .cell.conflict,
 .cell.incorrect {
   outline: none;
+}
+
+/* Leaderboard Zebra Striping */
+.leaderboard tbody .even-row {
+  background-color: var(--surface);
+}
+
+.leaderboard tbody .odd-row {
+  background-color: var(--bg);
 }
 
